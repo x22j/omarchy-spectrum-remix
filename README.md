@@ -35,3 +35,26 @@ omarchy-shell jstn.spectrum-remix open | close | toggle | pause | resume | state
 
 Pause state: `~/.config/omarchy/spectrum-remix.json`.
 Control FIFO: `$XDG_RUNTIME_DIR/omarchy-spectrum-remix.ctl`.
+
+## Requirements
+
+PipeWire (`pw-record`), Python 3 and FFTW (`libfftw3f`), all already present on
+Omarchy. The helper only reads a sink monitor passively; it never changes your
+audio routing.
+
+## Remove
+
+```bash
+omarchy plugin remove jstn.spectrum-remix
+```
+
+## Changelog
+
+**1.0.1**: fixed the analyzer showing noise instead of music. Without `--raw`,
+`pw-record` writes stdout as a Sun AU file (a 24-byte header and big-endian
+floats), and the helper read those bytes as native little-endian samples. Every
+song looked like full-scale white noise: a steady rise of about 3 dB per octave,
+with the highs pinned near 0 dBFS. The helper now runs `pw-record --raw`, and the
+bands show the real spectrum (pink noise reads flat).
+
+**1.0.0**: theme-tinted bars and Now Playing controls.

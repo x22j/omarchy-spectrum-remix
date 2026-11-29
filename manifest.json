@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "jstn.spectrum-remix",
   "name": "Spectrum Remix",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "jstn (remix of Spectrum by Dragos Robu)",
   "license": "MIT",
   "description": "A remix of Spectrum: the live octave-band visualizer is tinted from your Omarchy theme's accent, and the hover card adds a Now Playing section with previous, play/pause and next controls.",
