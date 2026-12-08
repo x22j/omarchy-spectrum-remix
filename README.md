@@ -50,6 +50,11 @@ omarchy plugin remove jstn.spectrum-remix
 
 ## Changelog
 
+**1.0.2**: fixed the hover card opening only 1 px tall on Omarchy 4.5. In 4.5 the
+bar's window covers the whole screen, so the card's height came out negative and
+was clamped to 1 px. The card is now placed from the bar strip's thickness, the
+same way the shell's own popups are. Thanks to @ivancorrea (#1).
+
 **1.0.1**: fixed the analyzer showing noise instead of music. Without `--raw`,
 `pw-record` writes stdout as a Sun AU file (a 24-byte header and big-endian
 floats), and the helper read those bytes as native little-endian samples. Every
